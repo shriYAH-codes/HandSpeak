@@ -5,3 +5,77 @@ Create the Bluetooth connection status display.
 Design the recognized-message display.
 Make the website responsive for phones and computers.
 -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>HandSpeak</title>
+</head>
+
+<body>
+
+    <h1>HandSpeak</h1>
+    <p>Breaking communication barriers, one gesture at a time.</p>
+
+    <hr>
+
+    <!-- Bluetooth connection -->
+    <h2>Connect Your Glove</h2>
+
+    <p id="connectionStatus">Not Connected</p>
+
+    <button onclick="connectGlove()">
+        Connect Bluetooth
+    </button>
+
+    <hr>
+
+    <!-- Gesture recognition -->
+    <h2>Gesture Recognition</h2>
+
+    <p>Current Gesture:</p>
+
+    <h1 id="gesture">Waiting for gesture...</h1>
+
+    <hr>
+
+    <!-- Text output -->
+    <h2>Recognized Message</h2>
+
+    <p id="message">Your message will appear here.</p>
+
+    <button onclick="speakMessage()">
+        Speak Message
+    </button>
+
+    <hr>
+
+    <!-- Recent gestures -->
+    <h2>Recent Gestures</h2>
+
+    <ul id="history">
+        <li>No gestures recognized yet.</li>
+    </ul>
+
+    <script>
+
+        // Connect to Bluetooth
+        function connectGlove() {
+            document.getElementById("connectionStatus")
+                .innerText = "Bluetooth connection setup needed";
+        }
+
+        // Convert text to speech
+        function speakMessage() {
+
+            let message = document.getElementById("message").innerText;
+
+            let speech = new SpeechSynthesisUtterance(message);
+
+            window.speechSynthesis.speak(speech);
+        }
+
+    </script>
+
+</body>
+</html>
