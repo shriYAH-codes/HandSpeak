@@ -1,9 +1,95 @@
 <!--
-Design the main HandSpeak website.
-Create the home screen.
-Create the Bluetooth connection status display.
-Design the recognized-message display.
-Make the website responsive for phones and computers.
+Claimed by: Ari (GitHub: arihanmaitra-max) - index.html and style.css
+
+HandSpeak main page.
+Element IDs other modules can hook into:
+  #connect-btn        - bluetooth.js: click to connect / disconnect the glove
+  #status-badge       - bluetooth.js: set data-state="disconnected|connecting|connected|error"
+  #status-text        - bluetooth.js: human-readable status text
+  #current-message    - gesture.js / app.js: the latest recognized word (HELLO, YES, NO, THANK YOU)
+  #confidence         - gesture.js: optional confidence text, e.g. "92%"
+  #speak-btn          - speech.js: replay the current message
+  #mute-toggle        - speech.js: mute / unmute speech
+  #history-list       - history.js: <ul> of previously recognized messages
+  #clear-history-btn  - history.js: clear saved messages
+  #browser-warning    - app.js: unhide if Web Bluetooth is unsupported
 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1f3a5f">
+  <title>HandSpeak</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-icon" aria-hidden="true">&#9995;</span>
+      <div>
+        <h1>HandSpeak</h1>
+        <p class="tagline">Turning hand signs into spoken words</p>
+      </div>
+    </div>
 
+    <div class="connection">
+      <div id="status-badge" class="status-badge" data-state="disconnected" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-text">Glove disconnected</span>
+      </div>
+      <button id="connect-btn" class="btn btn-primary" type="button">Connect glove</button>
+    </div>
+  </header>
 
+  <main class="app-main">
+    <p id="browser-warning" class="warning" hidden>
+      Bluetooth isn't supported in this browser. Please use Chrome or Edge on a computer or Android phone.
+    </p>
+
+    <section class="card message-card" aria-labelledby="message-heading">
+      <h2 id="message-heading" class="card-title">Recognized sign</h2>
+      <div id="current-message" class="current-message" aria-live="polite">
+        <span class="placeholder">Waiting for a sign&hellip;</span>
+      </div>
+      <p id="confidence" class="confidence" hidden></p>
+
+      <div class="message-actions">
+        <button id="speak-btn" class="btn btn-secondary" type="button" disabled>&#128266; Replay</button>
+        <button id="mute-toggle" class="btn btn-ghost" type="button" aria-pressed="false">Mute</button>
+      </div>
+    </section>
+
+    <section class="card history-card" aria-labelledby="history-heading">
+      <div class="card-header">
+        <h2 id="history-heading" class="card-title">History</h2>
+        <button id="clear-history-btn" class="btn btn-ghost btn-small" type="button">Clear</button>
+      </div>
+      <ul id="history-list" class="history-list">
+        <li class="history-empty">No messages yet. Signs you make will show up here.</li>
+      </ul>
+    </section>
+
+    <section class="card help-card" aria-labelledby="help-heading">
+      <h2 id="help-heading" class="card-title">Supported signs</h2>
+      <ul class="sign-chips">
+        <li>HELLO</li>
+        <li>YES</li>
+        <li>NO</li>
+        <li>THANK YOU</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>HandSpeak &middot; BMES &middot; Engineering Open House</small>
+  </footer>
+
+  <!-- Load order: helpers first, app.js last so it can wire everything together -->
+  <script src="history.js"></script>
+  <script src="speech.js"></script>
+  <script src="gestures.js"></script>
+  <script src="bluetooth.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

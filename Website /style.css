@@ -1,0 +1,253 @@
+/* Claimed by: Ari (GitHub: arihanmaitra-max) - index.html and style.css
+   HandSpeak styles. Mobile-first; scales up for tablets and computers. */
+
+:root {
+  --navy: #1f3a5f;
+  --blue: #2f6fed;
+  --blue-dark: #2459c4;
+  --bg: #f3f6fb;
+  --card: #ffffff;
+  --text: #1c2430;
+  --muted: #6b7686;
+  --border: #dde3ed;
+  --green: #1e9e5a;
+  --amber: #d98a00;
+  --red: #d64545;
+  --radius: 16px;
+  --shadow: 0 2px 10px rgba(31, 58, 95, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  background: var(--navy);
+  color: #fff;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.brand { display: flex; align-items: center; gap: 0.75rem; }
+.brand-icon { font-size: 2.2rem; }
+.brand h1 { margin: 0; font-size: 1.5rem; line-height: 1.2; }
+.tagline { margin: 0; font-size: 0.85rem; opacity: 0.8; }
+
+.connection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ---------- Status badge ---------- */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 0.9rem;
+  width: fit-content;
+}
+
+.status-dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: #9aa5b5;
+}
+
+.status-badge[data-state="connected"] .status-dot { background: var(--green); }
+.status-badge[data-state="connecting"] .status-dot {
+  background: var(--amber);
+  animation: pulse 1s ease-in-out infinite;
+}
+.status-badge[data-state="error"] .status-dot { background: var(--red); }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  font: inherit;
+  font-weight: 600;
+  border: 0;
+  border-radius: 12px;
+  padding: 0.75rem 1.25rem;
+  min-height: 44px; /* comfortable touch target */
+  cursor: pointer;
+  transition: background 0.15s, transform 0.05s;
+}
+.btn:active { transform: scale(0.98); }
+.btn:focus-visible { outline: 3px solid #9cc0ff; outline-offset: 2px; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-primary { background: var(--blue); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--blue-dark); }
+
+.btn-secondary { background: #e4ecfd; color: var(--blue-dark); }
+.btn-secondary:hover:not(:disabled) { background: #d3e1fb; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover:not(:disabled) { background: #eef2f8; }
+.btn-ghost[aria-pressed="true"] { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+.btn-small { padding: 0.35rem 0.8rem; min-height: 36px; font-size: 0.85rem; }
+
+/* ---------- Layout ---------- */
+.app-main {
+  flex: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+}
+
+.card-title { margin: 0 0 0.75rem; font-size: 1rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.card-header { display: flex; justify-content: space-between; align-items: center; }
+.card-header .card-title { margin: 0; }
+
+.warning {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: #fff4e0;
+  border: 1px solid #f2d39b;
+  color: #7a5200;
+}
+.warning[hidden] { display: none; }
+
+/* ---------- Recognized message ---------- */
+.current-message {
+  min-height: 7.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: clamp(2rem, 9vw, 3.5rem);
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: 0.02em;
+  word-break: break-word;
+}
+.current-message .placeholder { font-size: 1.1rem; font-weight: 500; color: var(--muted); }
+.current-message.flash { animation: pop 0.35s ease-out; }
+
+@keyframes pop {
+  from { transform: scale(0.85); opacity: 0.4; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.confidence { text-align: center; margin: 0.25rem 0 0; color: var(--muted); font-size: 0.9rem; }
+.confidence[hidden] { display: none; }
+
+.message-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.message-actions .btn { flex: 1; }
+
+/* ---------- History ---------- */
+.history-list {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  max-height: 18rem;
+  overflow-y: auto;
+}
+.history-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.history-list li:last-child { border-bottom: 0; }
+.history-list .time { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+.history-empty { color: var(--muted); font-style: italic; }
+
+/* ---------- Supported signs ---------- */
+.sign-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.sign-chips li {
+  background: #e4ecfd;
+  color: var(--blue-dark);
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* ---------- Footer ---------- */
+.app-footer {
+  text-align: center;
+  padding: 1rem;
+  color: var(--muted);
+}
+
+/* ---------- Tablet and up ---------- */
+@media (min-width: 640px) {
+  .app-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 2rem;
+  }
+  .connection { flex-direction: row; align-items: center; }
+}
+
+/* ---------- Computer ---------- */
+@media (min-width: 900px) {
+  .app-main {
+    grid-template-columns: 3fr 2fr;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    padding: 1.5rem;
+  }
+  .message-card { grid-row: span 2; }
+  .current-message { min-height: 14rem; }
+  .help-card { grid-column: 2; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
